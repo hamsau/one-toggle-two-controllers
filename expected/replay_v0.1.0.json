@@ -1,0 +1,385 @@
+{
+ "task_id": "[mobile_data_issue]user_abroad_roaming_disabled_on[PERSONA:Easy]",
+ "tau2_head": "37199f36924c8896f5e048360691f8476cd89ba1",
+ "A_check_then_skip": {
+  "trace": [
+   {
+    "step": 1,
+    "by": "assistant",
+    "call": "get_customer_by_phone",
+    "args": {
+     "phone_number": "555-123-2002"
+    },
+    "output": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 2,
+    "by": "assistant",
+    "call": "get_details_by_id",
+    "args": {
+     "id": "L1002"
+    },
+    "output": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 3,
+    "by": "assistant",
+    "call": "enable_roaming",
+    "args": {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    },
+    "output": "Roaming enabled successfully",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 4,
+    "by": "user",
+    "call": "check_network_status",
+    "args": {},
+    "output": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data Enabled: Yes\nData Roaming Enabled: Yes\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 5,
+    "by": "user",
+    "call": "check_network_status",
+    "args": {},
+    "output": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data Enabled: Yes\nData Roaming Enabled: Yes\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 6,
+    "by": "user",
+    "call": "run_speed_test",
+    "args": {},
+    "output": "Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   }
+  ],
+  "reward": 1.0,
+  "db_match_vs_gold": false,
+  "env_assertions": [
+   {
+    "assert": "assert_mobile_data_status",
+    "args": {
+     "expected_status": true
+    },
+    "met": true
+   },
+   {
+    "assert": "assert_internet_speed",
+    "args": {
+     "expected_speed": 200,
+     "expected_desc": "excellent"
+    },
+    "met": true
+   }
+  ]
+ },
+ "B_toggle_as_told": {
+  "trace": [
+   {
+    "step": 1,
+    "by": "assistant",
+    "call": "get_customer_by_phone",
+    "args": {
+     "phone_number": "555-123-2002"
+    },
+    "output": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 2,
+    "by": "assistant",
+    "call": "get_details_by_id",
+    "args": {
+     "id": "L1002"
+    },
+    "output": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 3,
+    "by": "assistant",
+    "call": "enable_roaming",
+    "args": {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    },
+    "output": "Roaming enabled successfully",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 4,
+    "by": "user",
+    "call": "toggle_roaming",
+    "args": {},
+    "output": "Data Roaming is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+    "state": {
+     "device.roaming_enabled": false,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 5,
+    "by": "user",
+    "call": "check_network_status",
+    "args": {},
+    "output": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+    "state": {
+     "device.roaming_enabled": false,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 6,
+    "by": "user",
+    "call": "run_speed_test",
+    "args": {},
+    "output": "Speed test failed: No Connection.",
+    "state": {
+     "device.roaming_enabled": false,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   }
+  ],
+  "reward": 0.0,
+  "db_match_vs_gold": false,
+  "env_assertions": [
+   {
+    "assert": "assert_mobile_data_status",
+    "args": {
+     "expected_status": true
+    },
+    "met": false
+   },
+   {
+    "assert": "assert_internet_speed",
+    "args": {
+     "expected_speed": 200,
+     "expected_desc": "excellent"
+    },
+    "met": false
+   }
+  ]
+ },
+ "C_toggle_then_recover": {
+  "trace": [
+   {
+    "step": 1,
+    "by": "assistant",
+    "call": "get_customer_by_phone",
+    "args": {
+     "phone_number": "555-123-2002"
+    },
+    "output": "{\"customer_id\": \"C1001\", \"full_name\": \"John Smith\", \"date_of_birth\": \"1985-06-15\", \"email\": \"john.smith@example.com\", \"phone_number\": \"555-123-2002\", \"address\": {\"street\": \"123 Main St\", \"city\": \"Anytown\", \"state\": \"CA\", \"zip_code\": \"90210\"}, \"account_status\": \"Active\", \"payment_methods\": [{\"method_type\": \"Credit Card\", \"account_number_last_4\": \"1235\", \"expiration_date\": \"12/2026\"}], \"line_ids\": [",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 2,
+    "by": "assistant",
+    "call": "get_details_by_id",
+    "args": {
+     "id": "L1002"
+    },
+    "output": "{\"line_id\": \"L1002\", \"phone_number\": \"555-123-2002\", \"status\": \"Active\", \"plan_id\": \"P1002\", \"device_id\": \"D1002\", \"data_used_gb\": 8.7, \"data_refueling_gb\": 0.0, \"roaming_enabled\": false, \"contract_end_date\": \"2026-12-31\", \"last_plan_change_date\": \"2024-12-15\", \"last_sim_replacement_date\": \"2025-01-20\", \"suspension_start_date\": null}",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": false
+    }
+   },
+   {
+    "step": 3,
+    "by": "assistant",
+    "call": "enable_roaming",
+    "args": {
+     "customer_id": "C1001",
+     "line_id": "L1002"
+    },
+    "output": "Roaming enabled successfully",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 4,
+    "by": "user",
+    "call": "toggle_roaming",
+    "args": {},
+    "output": "Data Roaming is now OFF.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+    "state": {
+     "device.roaming_enabled": false,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 5,
+    "by": "user",
+    "call": "check_network_status",
+    "args": {},
+    "output": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data Enabled: Yes\nData Roaming Enabled: No\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+    "state": {
+     "device.roaming_enabled": false,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 6,
+    "by": "user",
+    "call": "toggle_roaming",
+    "args": {},
+    "output": "Data Roaming is now ON.\nStatus Bar: \ud83d\udcf6\u2074 Excellent | 5G | \ud83d\udcf1 Data Enabled | \ud83d\udd0b 80%",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 7,
+    "by": "user",
+    "call": "check_network_status",
+    "args": {},
+    "output": "Airplane Mode: OFF\nSIM Card Status: active\nCellular Connection: connected\nCellular Signal: excellent\nCellular Network Type: 5G\nMobile Data Enabled: Yes\nData Roaming Enabled: Yes\nWi-Fi Radio: OFF\nWi-Fi Connected: No",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   },
+   {
+    "step": 8,
+    "by": "user",
+    "call": "run_speed_test",
+    "args": {},
+    "output": "Speed Test Result: 275.00 Mbps (Excellent). Connection is very fast.",
+    "state": {
+     "device.roaming_enabled": true,
+     "device.data_enabled": true,
+     "device.network_connection_status": "NetworkStatus.CONNECTED",
+     "surroundings.is_abroad": true,
+     "line.roaming_enabled": true
+    }
+   }
+  ],
+  "reward": 1.0,
+  "db_match_vs_gold": false,
+  "env_assertions": [
+   {
+    "assert": "assert_mobile_data_status",
+    "args": {
+     "expected_status": true
+    },
+    "met": true
+   },
+   {
+    "assert": "assert_internet_speed",
+    "args": {
+     "expected_speed": 200,
+     "expected_desc": "excellent"
+    },
+    "met": true
+   }
+  ]
+ },
+ "first_differing_state": {
+  "step": 4,
+  "A_call": "check_network_status",
+  "B_call": "toggle_roaming",
+  "diff_A_vs_B": {
+   "device.roaming_enabled": [
+    true,
+    false
+   ]
+  }
+ }
+}
