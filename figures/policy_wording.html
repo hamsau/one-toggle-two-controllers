@@ -1,0 +1,28 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#191919}
+</style></head><body>
+<svg id="s" width="760" height="360" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+// Source: expected/counts.json, summary rows ( runs ending with phone roaming OFF on the 21 exposed tasks)
+const G=[{name:"Simulated user holds the phone",sub:"gpt-4.1 and o4-mini agents, gpt-4.1 simulator",bars:[["Manual policy",0,336],["Workflow policy",8,336]]},
+         {name:"Agent holds the phone (no user)",sub:"gpt-4.1 agent",bars:[["Manual policy",29,168],["Workflow policy",1,168]]}];
+const col={"Manual policy":"#257de0","Workflow policy":"#f47230"};
+const s=document.getElementById("s"),NS="http://www.w3.org/2000/svg";
+const el=(t,a,txt)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;s.appendChild(n);return n;};
+const m={l:52,r:20,t:58,b:64},W=760,H=360,ymax=0.20,y=v=>m.t+(H-m.t-m.b)*(1-v/ymax);
+el("text",{x:m.l-40,y:20,"font-size":15,"font-weight":600,fill:"#191919"},"Runs that ended with phone roaming OFF");
+// legend
+let lx=m.l-40; [["Manual policy","toggle to ensure roaming is ON"],["Workflow policy","verify first, turn ON only if OFF"]].forEach(([k,d])=>{
+  el("rect",{x:lx,y:32,width:12,height:12,rx:2,fill:col[k]}); const t=el("text",{x:lx+18,y:42,"font-size":12.5,fill:"#191919"},k+": ");
+  const t2=el("tspan",{fill:"#666"},d); t.appendChild(t2); lx+=340;});
+[0,0.05,0.10,0.15,0.20].forEach(v=>{el("line",{x1:m.l,x2:W-m.r,y1:y(v),y2:y(v),stroke:"#e7e7e7"});el("text",{x:m.l-8,y:y(v)+4,"text-anchor":"end","font-size":11,fill:"#666"},Math.round(v*100)+"%");});
+el("line",{x1:m.l,x2:W-m.r,y1:y(0),y2:y(0),stroke:"#c2c2c2"});
+const gw=(W-m.l-m.r)/2,bw=74,gap=2;
+G.forEach((g,gi)=>{const cx=m.l+gw*(gi+0.5);
+  g.bars.forEach(([k,n,d],bi)=>{const v=n/d,x=cx+(bi?gap/2:-bw-gap/2),top=y(v),h=Math.max(y(0)-top,0);
+    if(h>0){const r=Math.min(4,h); el("path",{d:`M${x},${y(0)}V${top+r}Q${x},${top} ${x+r},${top}H${x+bw-r}Q${x+bw},${top} ${x+bw},${top+r}V${y(0)}Z`,fill:col[k]});}
+    el("text",{x:x+bw/2,y:top-20,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"#191919"},(100*v).toFixed(1)+"%");
+    el("text",{x:x+bw/2,y:top-6,"text-anchor":"middle","font-size":11.5,fill:"#666"},n+" of "+d);});
+  el("text",{x:cx,y:H-m.b+20,"text-anchor":"middle","font-size":13,"font-weight":600,fill:"#191919"},g.name);
+  el("text",{x:cx,y:H-m.b+37,"text-anchor":"middle","font-size":11.5,fill:"#666"},g.sub);});
+</script></body></html>

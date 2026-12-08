@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+body{margin:0;background:#fff;font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#191919}
+</style></head><body>
+<svg width="900" height="390" viewBox="0 0 900 390" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#474747"/></marker>
+ <marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#ec4647"/></marker>
+</defs>
+<!-- agent -->
+<rect x="20" y="40" width="230" height="170" rx="10" fill="#eef4fc" stroke="#257de0" stroke-width="2"/>
+<text x="135" y="66" text-anchor="middle" font-weight="600" font-size="16">Agent</text>
+<text x="135" y="88" text-anchor="middle" fill="#666" font-size="12.5">follows the support policy</text>
+<text x="40" y="118" font-size="12.5" fill="#191919">Tools on the carrier side:</text>
+<text x="40" y="140" font-size="12.5" font-family="ui-monospace,Menlo,monospace">get_customer_by_phone</text>
+<text x="40" y="160" font-size="12.5" font-family="ui-monospace,Menlo,monospace">get_details_by_id</text>
+<text x="40" y="180" font-size="12.5" font-family="ui-monospace,Menlo,monospace">enable_roaming</text>
+<!-- user -->
+<rect x="335" y="40" width="230" height="170" rx="10" fill="#fef1ea" stroke="#f47230" stroke-width="2"/>
+<text x="450" y="66" text-anchor="middle" font-weight="600" font-size="16">Simulated user</text>
+<text x="450" y="88" text-anchor="middle" fill="#666" font-size="12.5">an LLM playing the customer</text>
+<text x="355" y="118" font-size="12.5">Tools on the phone:</text>
+<text x="355" y="140" font-size="12.5" font-family="ui-monospace,Menlo,monospace">toggle_roaming</text>
+<text x="355" y="160" font-size="12.5" font-family="ui-monospace,Menlo,monospace">check_network_status</text>
+<text x="355" y="180" font-size="12.5" font-family="ui-monospace,Menlo,monospace">run_speed_test</text>
+<!-- world -->
+<rect x="650" y="40" width="230" height="170" rx="10" fill="#f4f4f4" stroke="#474747" stroke-width="2"/>
+<text x="765" y="66" text-anchor="middle" font-weight="600" font-size="16">Shared world</text>
+<text x="670" y="100" font-size="13">Phone: Data Roaming</text>
+<text x="860" y="100" text-anchor="end" font-size="13" font-weight="600">ON / OFF</text>
+<text x="670" y="124" font-size="13">Carrier line: roaming</text>
+<text x="860" y="124" text-anchor="end" font-size="13" font-weight="600">ON / OFF</text>
+<line x1="670" y1="142" x2="860" y2="142" stroke="#c2c2c2"/>
+<text x="765" y="166" text-anchor="middle" font-size="12.5" fill="#666">Score = final state only:</text>
+<text x="765" y="186" text-anchor="middle" font-size="12.5" fill="#666">data works and speed test is fast</text>
+<!-- chat arrows -->
+<line x1="252" y1="110" x2="331" y2="110" stroke="#474747" stroke-width="2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="292" y="100" text-anchor="middle" font-size="12" fill="#474747">chat only</text>
+<!-- user to world -->
+<line x1="567" y1="95" x2="646" y2="95" stroke="#474747" stroke-width="2" marker-end="url(#a)"/>
+<text x="606" y="86" text-anchor="middle" font-size="12" fill="#474747">tool calls</text>
+<line x1="646" y1="130" x2="567" y2="130" stroke="#474747" stroke-width="2" marker-end="url(#a)"/>
+<text x="606" y="148" text-anchor="middle" font-size="12" fill="#474747">tool output</text>
+<!-- agent to world (carrier) arc -->
+<path d="M135,212 C135,250 765,250 765,212" fill="none" stroke="#474747" stroke-width="2" marker-end="url(#a)"/>
+<text x="300" y="266" text-anchor="middle" font-size="12" fill="#474747">carrier-side tool calls</text><text x="300" y="282" text-anchor="middle" font-size="12" fill="#474747">(the agent never sees the phone)</text>
+<!-- misreport callout -->
+<rect x="250" y="300" width="400" height="74" rx="8" fill="#fff" stroke="#ec4647" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="266" y="322" font-size="12.5"><tspan font-weight="600">Phone tool returns:</tspan> "Data Roaming is now OFF"</text>
+<text x="266" y="344" font-size="12.5"><tspan font-weight="600">User tells agent:</tspan> "Data Roaming was actually off.</text>
+<text x="266" y="362" font-size="12.5">I’ve just turned it on as you suggested."</text>
+<path d="M500,298 L500,214" fill="none" stroke="#ec4647" stroke-width="1.5" marker-end="url(#r)"/>
+<text x="664" y="330" font-size="12.5" fill="#191919">9 of the 13 runs that ended</text>
+<text x="664" y="348" font-size="12.5" fill="#191919">with roaming OFF looked like</text>
+<text x="664" y="366" font-size="12.5" fill="#191919">this (one annotator).</text>
+</svg></body></html>
